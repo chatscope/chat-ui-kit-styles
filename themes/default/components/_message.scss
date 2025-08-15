@@ -102,7 +102,14 @@ $_message-avatar-offset: $message-avatar-width + $message-avatar-horizontal-marg
     background-color: $message-content-bg-color;
     margin-top: $message-content-margin-top;
     padding: 0.6em 0.9em;
-    border-radius: $message-content-border-radius;
+    border-radius: 0 24px 24px 0;
+    border-top: 0.5px solid var(--gray-400, #9BA9B0);
+    border-right: 0.5px solid var(--gray-400, #9BA9B0);
+    border-left: 0.5px solid var(--gray-400, #9BA9B0);
+    border-bottom: 0.5px solid var(--gray-400, #9BA9B0);
+    fill: var(--Primary-300, #C0E5EC);
+    stroke-width: 0.5px;
+    stroke: var(--gray-400, #9BA9B0);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     word-break: break-word; // break-word value is deprecated, but it's necessary for Safari

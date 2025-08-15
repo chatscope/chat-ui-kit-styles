@@ -1,0 +1,22 @@
+name: Build CSS and release
+on:
+  push:
+    tags:
+      - 'v*'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run build
+      - run: mkdir pkg && cp -r dist pkg/
+      - name: Upload artifact to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: pkg/**
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

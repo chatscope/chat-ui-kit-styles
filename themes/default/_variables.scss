@@ -28,6 +28,12 @@ $default-font-family: Helvetica Neue, Segoe UI, Helvetica, Arial, sans-serif;
 // Colors
 //
 
+// Base colors
+//
+// It's not recommended to change this colors because white is white and black is... black :)
+$color-white: #fff !default;
+$color-black: #000 !default;
+
 $color-primary: #c6e3fa !default;
 $color-primary-light: #f6fbff !default;
 $color-primary-dark: #6ea9d7 !default;
@@ -36,6 +42,16 @@ $color-primary-dark: #6EAAD8 !default;
 $color-secondary: #91ECEC !default;
 $color-secondary-light: #C2F9F9 !default;
 $color-secondary-dark: #64D3D3 !default;
+
+// NB Colors
+
+$color-nb-incoming-message-bg: $color-white !default;
+$color-nb-input-message-bg: $color-primary-dark!default;
+$color-nb-outgoing-message-bg: #C0E5EC !default;
+$color-nb-default-bg-color: transparent !default;
+$color-nb-input-editor-bg-color: $color-white !default;
+$color-nb-send-button-bg-color: #069AB6 !default;
+$color-nb-container-message-input-bg-color: $color-white !default;
 
 // Material text colors
 // http://marcodiiga.github.io/rgba-to-rgb-conversion
@@ -52,7 +68,7 @@ $color-text-inverted: invert($color-text);
 $color-white: #fff !default;
 $color-black: #000 !default;
 
-$default-bg-color: $color-white !default;
+$default-bg-color: $color-nb-default-bg-color !default;
 
 // Element colors
 //
@@ -177,8 +193,8 @@ $button-voicecall-bg-color: $button-bg-color !default;
 
 // Send button
 
-$button-send-color: $button-color !default;
-$button-send-bg-color: $button-bg-color !default;
+$button-send-color: $color-nb-send-button-bg-color!default;
+$button-send-bg-color: transparent !default;
 
 // Attachment button
 
@@ -198,7 +214,7 @@ $chat-container-message-input-border-left: solid 0px $default-border-color !defa
 $chat-container-color: $color-text !default;
 $chat-container-bg-color: $default-bg-color !default;
 $chat-container-message-input-color: $color-text !default;
-$chat-container-message-input-bg-color: $default-bg-color !default;
+$chat-container-message-input-bg-color: $color-nb-container-message-input-bg-color !default;
 $chat-container-input-toolbox-color: $color-text !default;
 $chat-container-input-toolbox-bg-color: $default-bg-color !default;
 
@@ -508,13 +524,13 @@ $message-sent-time-color: $message-header-color !default;
 $message-sent-time-bg-color: transparent !default;
 
 $message-content-color: $color-text !default;
-$message-content-bg-color: $color-primary !default;
+$message-content-bg-color: $color-nb-incoming-message-bg !default;
 
 $message-content-incoming-color: $color-text !default;
 $message-content-incoming-bg-color: $message-content-bg-color !default;
 
 $message-content-outgoing-color: $color-text !default;
-$message-content-outgoing-bg-color: $color-primary-dark !default;
+$message-content-outgoing-bg-color: $color-nb-outgoing-message-bg!default;
 
 // Fonts
 $message-font-size: 1em !default;
@@ -620,7 +636,7 @@ $message-input-content-editor-border-left: $message-input-content-editor-border-
 // Colors
 $message-input-bg-color: $default-bg-color !default;
 $message-input-content-editor-color: $color-text !default;
-$message-input-content-editor-wrapper-bg-color: $color-primary !default;
+$message-input-content-editor-wrapper-bg-color: $color-nb-input-editor-bg-color !default;
 $message-input-content-editor-container-bg-color: $message-input-content-editor-wrapper-bg-color !default;
 $message-input-content-editor-bg-color: $message-input-content-editor-wrapper-bg-color !default;
 $message-input-content-editor-disabled-color: $color-text-medium !default;

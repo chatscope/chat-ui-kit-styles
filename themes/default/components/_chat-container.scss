@@ -1,42 +1,46 @@
-@import "../variables";
-@import "../helpers/mixins";
-
 .#{$prefix}-chat-container {
   box-sizing: border-box;
-  @include flex-column;
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  min-width: $chat-container-min-width; // Required for ellipsis in child elements
+  min-width: $chat-container-min-width;
   color: $chat-container-color;
   background-color: $chat-container-bg-color;
-  
+  padding-left: 20px;
+  padding-right: 20px;
+
+  // Chat messages area
+  & .#{$prefix}-conversation {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+  }
+
   & .#{$prefix}-message-input {
-    border-top: $chat-container-message-input-border-top;
-    border-right: $chat-container-message-input-border-right;
-    border-bottom: $chat-container-message-input-border-bottom;
-    border-left: $chat-container-message-input-border-left;
+    // Layout
+    display: flex;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    padding: 12px 16px;
+    align-items: center;
+    margin: 16px auto;
     
-    //box-shadow: 0px -4px 5px -5px rgba(0, 0, 0, 0.38);
-    margin-top:auto; // Message input and following elements (input toolbox) will be placed at the bottom of the chat-container
-    padding: 0.3em 0 0.3em 0em;
+    // Style
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
     color: $chat-container-message-input-color;
-    background-color: $chat-container-message-input-bg-color;
-    
+    flex: none; // Don't grow with flex
+
     & .#{$prefix}-message-input__content-editor-wrapper:first-child {
-      margin-left:0.8em;
+      margin-left: 0.5em;
     }
 
     & .#{$prefix}-message-input__content-editor-wrapper:last-child {
-      margin-right:0.8em;
+      margin-right: 0.5em;
     }
-    
   }
-
-  & .#{$prefix}-input-toolbox {
-    margin: $chat-container-input-toolbox-margin;
-    padding: $chat-container-input-toolbox-padding;
-    color: $chat-container-input-toolbox-color;
-    background-color: $chat-container-input-toolbox-bg-color;
-  }
-  
 }
-
